@@ -1,0 +1,29 @@
+{
+  "name": "is-loading",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal macOS CLI that reports plugged-in devices, their loading state, and system vitals.",
+  "bin": {
+    "is-loading": "bin/is-loading.mjs"
+  },
+  "scripts": {
+    "start": "node bin/is-loading.mjs",
+    "once": "node bin/is-loading.mjs --once",
+    "dev": "node bin/is-loading.mjs --interval 1",
+    "json": "node bin/is-loading.mjs --json",
+    "check": "node bin/is-loading.mjs --once --no-color > /dev/null",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "macos",
+    "cli",
+    "usb",
+    "devices",
+    "system-monitor"
+  ],
+  "license": "MIT"
+}
