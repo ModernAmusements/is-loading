@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  parsers:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - run: node bin/is-loading.mjs --once --no-color > /dev/null
+      - run: node bin/is-loading.mjs --json > snapshot.json
+      - name: Verify JSON snapshot
+        run: node -e "const fs=require('node:fs'); const d=JSON.parse(fs.readFileSync('snapshot.json','utf8')); if(!d.summary||!d.overview) process.exit(1); console.log('snapshot ok')"

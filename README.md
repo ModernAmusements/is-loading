@@ -51,3 +51,8 @@ All commands are read-only and use tools that ship with macOS (`system_profiler`
 npm test                            # parser unit tests
 npm run json > snapshot.json        # raw data
 ```
+
+Project context lives in `AGENTS.md`; OpenCode agents are in `.opencode/agents/`
+(`master`, `collector-agent`, `renderer-agent`, `test-agent`, `code-review-ag`).
+All answers end with the proof block defined in `.opencode/agents/ANTWORTFORMAT.md`.
+CI runs the parser suite and a snapshot smoke test on `macos-latest`.
